@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f1f5f9">
+  <meta name="description" content="KreativeStudio – lokale Kreativwerkzeuge für Grafikdesign und Dokumentgestaltung.">
+  <title>KreativeStudio – Professional Creative Suite</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand"><span class="brand-mark">K</span><span>KreativeStudio</span><small>CREATIVE SUITE</small></div>
+    <nav class="main-menu" aria-label="Hauptmenü">
+      <button data-menu="file">Datei</button><button data-menu="edit">Bearbeiten</button>
+      <button data-menu="object">Objekt</button><button data-menu="view">Ansicht</button>
+      <div id="menu-popover" class="menu-popover hidden"></div>
+    </nav>
+    <div class="header-actions">
+      <span id="save-status" class="save-status">Nicht gespeichert</span>
+      <button id="undo-btn" class="icon-btn" title="Rückgängig (⌘/Strg+Z)">↶</button>
+      <button id="redo-btn" class="icon-btn" title="Wiederholen (⌘/Strg+Shift+Z)">↷</button>
+      <button id="save-btn" class="primary-btn">Speichern</button>
+      <button id="export-top" class="outline-btn">Exportieren ↓</button>
+    </div>
+  </header>
+
+  <section class="context-bar">
+    <div class="doc-name"><input id="project-name" value="Unbenanntes Design" aria-label="Projektname"></div>
+    <div class="context-actions">
+      <button id="add-page">＋ Seite</button>
+      <label class="button-like" for="image-upload">Bild einfügen</label>
+      <input id="image-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+      <button id="grid-toggle" class="toggle-btn active">Raster</button>
+      <button id="guides-toggle" class="toggle-btn">Hilfslinien</button>
+      <label class="zoom-label">Zoom <select id="zoom-select"><option>25</option><option>50</option><option>75</option><option selected>100</option><option>125</option><option>150</option><option>200</option></select>%</label>
+      <button id="fit-btn">Einpassen</button>
+    </div>
+  </section>
+
+  <main class="workspace">
+    <aside class="left-panel">
+      <div class="panel-heading"><span>Werkzeuge</span><span class="muted">V</span></div>
+      <div class="tool-grid" id="tool-grid">
+        <button class="tool active" data-tool="select" title="Auswahl (V)"><b>↖</b><span>Auswahl</span></button>
+        <button class="tool" data-tool="hand" title="Ansicht verschieben (H)"><b>✋</b><span>Hand</span></button>
+        <button class="tool" data-tool="text" title="Text (T)"><b>T</b><span>Text</span></button>
+        <button class="tool" data-tool="rect" title="Rechteck (R)"><b>□</b><span>Rechteck</span></button>
+        <button class="tool" data-tool="ellipse" title="Ellipse (O)"><b>◯</b><span>Ellipse</span></button>
+        <button class="tool" data-tool="line" title="Linie (L)"><b>／</b><span>Linie</span></button>
+        <button class="tool" data-tool="pen" title="Freihand (P)"><b>✎</b><span>Pinsel</span></button>
+        <button class="tool" data-tool="bezier" title="Pfad (B)"><b>⌁</b><span>Pfad</span></button>
+        <button class="tool" data-tool="eyedropper" title="Pipette (I)"><b>◉</b><span>Pipette</span></button>
+        <button class="tool" data-tool="eraser" title="Objekt löschen (E)"><b>⌫</b><span>Radierer</span></button>
+        <button class="tool" data-tool="comment" title="Kommentar-Pin (C)"><b>▣</b><span>Kommentar</span></button>
+      </div>
+      <div class="panel-section">
+        <div class="panel-heading">Farben</div>
+        <div class="color-row"><label>Füllung <input id="fill-color" type="color" value="#0d9488"></label><label>Kontur <input id="stroke-color" type="color" value="#0f172a"></label></div>
+        <div class="color-row"><label>Hintergrund <input id="page-color" type="color" value="#ffffff"></label><button id="swap-colors" class="small-btn">⇄ Tauschen</button></div>
+        <label class="range-label">Konturstärke <output id="stroke-width-out">2</output><input id="stroke-width" type="range" min="0" max="30" value="2"></label>
+        <label class="range-label">Deckkraft <output id="opacity-out">100%</output><input id="opacity" type="range" min="5" max="100" value="100"></label>
+      </div>
+      <div class="panel-section">
+        <div class="panel-heading">Einfügen</div>
+        <button class="wide-btn" id="insert-text">＋ Textfeld</button>
+        <button class="wide-btn" id="insert-rect">＋ Rechteck</button>
+        <button class="wide-btn" id="insert-ellipse">＋ Kreis / Ellipse</button>
+        <button class="wide-btn" id="insert-image">＋ Bild</button>
+      </div>
+      <div class="left-footer">Lokaler Arbeitsbereich<br><span>Deine Dateien bleiben auf diesem Gerät.</span></div>
+    </aside>
+
+    <section class="canvas-area" id="canvas-area">
+      <div class="canvas-topline"><span id="page-label">Seite 1 · A4</span><span>Arbeitsfläche</span></div>
+      <div class="canvas-scroll" id="canvas-scroll">
+        <div class="page-wrap" id="page-wrap">
+          <canvas id="design-canvas" width="794" height="1123" aria-label="Design-Arbeitsfläche"></canvas>
+          <div id="text-editor" class="text-editor hidden" contenteditable="true" spellcheck="true"></div>
+        </div>
+      </div>
+      <div class="canvas-status"><span id="selection-status">Kein Objekt ausgewählt</span><span id="pointer-status">X: – · Y: –</span></div>
+    </section>
+
+    <aside class="right-panel">
+      <div class="right-tabs"><button class="right-tab active" data-tab="properties">Eigenschaften</button><button class="right-tab" data-tab="layers">Ebenen</button><button class="right-tab" data-tab="document">Dokument</button></div>
+      <section id="properties-tab" class="right-content">
+        <div class="panel-heading">Auswahl</div>
+        <div id="no-selection" class="empty-state">Wähle ein Objekt auf der Arbeitsfläche aus, um seine Eigenschaften zu bearbeiten.</div>
+        <div id="object-properties" class="hidden">
+          <label class="field-label">Objektname<input id="prop-name" type="text"></label>
+          <div class="field-grid">
+            <label class="field-label">X (px)<input id="prop-x" type="number" step="1"></label>
+            <label class="field-label">Y (px)<input id="prop-y" type="number" step="1"></label>
+            <label class="field-label">Breite<input id="prop-w" type="number" min="1"></label>
+            <label class="field-label">Höhe<input id="prop-h" type="number" min="1"></label>
+          </div>
+          <label class="field-label">Drehung <span id="rotation-out">0°</span><input id="prop-rotation" type="range" min="-180" max="180" value="0"></label>
+          <label class="field-label">Füllfarbe<input id="prop-fill" type="color" value="#0d9488"></label>
+          <label class="field-label">Konturfarbe<input id="prop-stroke" type="color" value="#0f172a"></label>
+          <label class="field-label">Konturstärke<input id="prop-stroke-width" type="number" min="0" max="40" value="2"></label>
+          <div id="text-properties">
+            <div class="panel-heading">Text</div>
+            <label class="field-label">Inhalt<textarea id="prop-text" rows="4"></textarea></label>
+            <div class="field-grid">
+              <label class="field-label">Schriftgröße<input id="prop-font-size" type="number" min="6" max="240"></label>
+              <label class="field-label">Schriftart<select id="prop-font"><option>Arial</option><option>Inter</option><option>Georgia</option><option>Times New Roman</option><option>Verdana</option><option>Trebuchet MS</option></select></label>
+            </div>
+            <div class="format-buttons"><button id="text-bold"><b>B</b></button><button id="text-italic"><i>I</i></button><button id="text-align">Zentrieren</button></div>
+          </div>
+          <button id="delete-object" class="danger-btn">Objekt löschen</button>
+        </div>
+      </section>
+      <section id="layers-tab" class="right-content hidden">
+        <div class="panel-heading">Ebenen <button id="layer-add" class="small-btn">＋</button></div>
+        <div id="layers-list" class="layers-list"></div>
+        <div class="layer-actions"><button id="layer-up">Nach vorn</button><button id="layer-down">Nach hinten</button><button id="layer-duplicate">Duplizieren</button></div>
+      </section>
+      <section id="document-tab" class="right-content hidden">
+        <div class="panel-heading">Dokumenteinstellungen</div>
+        <label class="field-label">Format<select id="paper-format">
+          <option value="A0">DIN A0</option><option value="A1">DIN A1</option><option value="A2">DIN A2</option><option value="A3">DIN A3</option><option value="A4" selected>DIN A4</option><option value="A5">DIN A5</option><option value="A6">DIN A6</option><option value="A7">DIN A7</option><option value="custom">Benutzerdefiniert</option>
+        </select></label>
+        <div class="field-grid"><label class="field-label">Breite (mm)<input id="paper-width" type="number" value="210"></label><label class="field-label">Höhe (mm)<input id="paper-height" type="number" value="297"></label></div>
+        <label class="field-label">Ausrichtung<select id="orientation"><option value="portrait">Hochformat</option><option value="landscape">Querformat</option></select></label>
+        <label class="field-label">Beschnittzugabe (mm)<input id="bleed" type="number" min="0" max="20" value="3"></label>
+        <label class="field-label">Rasterabstand (px)<input id="grid-size" type="number" min="2" max="100" value="20"></label>
+        <button id="apply-paper" class="primary-btn full">Format übernehmen</button>
+        <p class="help-text">DIN-Maße werden in mm gespeichert. Die Anzeige wird proportional skaliert; Druck/PDF verwendet die eingestellte Seitengröße.</p>
+      </section>
+    </aside>
+  </main>
+
+  <div id="toast" class="toast hidden" role="status"></div>
+  <input id="project-upload" type="file" accept=".json,.agstudio,.kreativestudio" hidden>
+  <input id="generic-image-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+  <script src="js/app.js"></script>
+</body>
+</html>

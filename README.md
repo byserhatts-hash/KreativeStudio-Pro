@@ -2,18 +2,22 @@
 
 KreativeStudio ist eine lokale, browserbasierte Kreativanwendung. Das Projekt wurde aus dem bereitgestellten AgentenStudio-Universal-Editor weiterentwickelt. Vorhandene Zeichenflächen-, Objekt-, Ebenen-, Seiten-, Import- und Exportfunktionen wurden als Basis beibehalten.
 
-## Start unter macOS
+## Start
 
-1. ZIP-Datei entpacken.
-2. Terminal öffnen und in den Projektordner wechseln.
-3. Lokalen Server starten:
+Im Repository-Checkout startet `npm start` den lokalen Server:
 
 ```bash
+npm start
+```
+
+Für das Distributions-ZIP den enthaltenen Ordner `KreativeStudio` entpacken und darin den Python-Server starten:
+
+```bash
+cd ~/Downloads/KreativeStudio-Professional/KreativeStudio
 python3 -m http.server 8000
 ```
 
-4. Im Browser `http://localhost:8000` öffnen.
-5. Zum Beenden im Terminal `Ctrl+C` drücken.
+Anschließend `http://localhost:8000` im Browser öffnen. Zum Beenden im Terminal `Ctrl+C` drücken.
 
 Ein lokaler HTTP-Server wird empfohlen, weil Browser lokale Datei- und Speicherfunktionen bei `file://` unterschiedlich behandeln.
 
@@ -45,4 +49,4 @@ Dies ist keine vollständige professionelle Desktop-Publishing- oder Office-Suit
 
 ## Prüfungen
 
-Siehe `docs/TESTBERICHT.md`, `docs/SECURITY.md` und `docs/INSTALLATION-MACOS.md`. Browserkompatibilität darf nicht aus statischen Prüfungen abgeleitet werden; nicht tatsächlich ausgeführte Tests sind ausdrücklich als offen markiert.
+Projektprüfungen mit `npm test` ausführen. Weitere Hinweise: `TESTBERICHT.md`, `SECURITY.md` und `INSTALLATION-MACOS.md`. Browserkompatibilität darf nicht aus statischen Prüfungen abgeleitet werden; nicht tatsächlich ausgeführte Tests sind ausdrücklich als offen markiert.

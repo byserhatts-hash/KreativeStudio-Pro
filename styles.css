@@ -1,16 +1,33 @@
-*{box-sizing:border-box} :root{--bg:#f1f5f9;--panel:#fff;--line:#e2e8f0;--ink:#0f172a;--muted:#64748b;--teal:#0d9488;--teal-light:#ccfbf1;--danger:#dc2626}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;overflow:hidden}.app-header{height:58px;background:#fff;border-bottom:1px solid var(--line);display:flex;align-items:center;padding:0 16px;gap:26px}.brand{display:flex;align-items:center;gap:9px;font-weight:750;font-size:16px;white-space:nowrap}.brand-mark{display:grid;place-items:center;width:30px;height:30px;background:var(--teal);color:white;border-radius:9px;font-weight:800}.brand small{font-size:9px;color:var(--muted);letter-spacing:1px;margin-left:4px}.main-menu{display:flex;align-items:center;gap:4px;position:relative}.main-menu>button,.context-actions button,.button-like{border:0;background:transparent;padding:8px 11px;border-radius:7px;color:#334155;cursor:pointer;font:inherit}.main-menu>button:hove
 
+.main-menu>button:hover,
+.context-actions button:hover {
+  background: #f1f5f9;
+}
 
-
-.layer-row button{flex:none;padding:2px 4px;border-radius:4px}.layer-row button:hover{background:#e2e8f0}.tool:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
-.doc-name input
 .doc-name input {
   border: 0;
   background: transparent;
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 600;
+  font: 600 14px/1.45 Inter, sans-serif;
   width: 220px;
   outline: none;
   color: var(--ink);
+}
+
+.layer-row button {
+  flex: none;
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+
+.layer-row button:hover {
+  background: #e2e8f0;
+}
+
+.tool:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--teal);
+  outline-offset: 2px;
 }

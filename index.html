@@ -134,9 +134,882 @@
   <div id="toast" class="toast hidden" role="status"></div>
   <input id="project-upload" type="file" accept=".json,.agstudio,.kreativestudio" hidden>
   <input id="generic-image-upload" type="file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
-  <script src="app.js"></script>
+  <script src="js/app.js"></script>
 </body>
 </html>
-<link rel="stylesheet" href="styles.css">
+```html
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <meta name="theme-color" content="#f1f5f9">
+  <meta name="description" content="KreativeStudio – lokale Kreativwerkzeuge für Grafikdesign und Dokumentgestaltung.">
+
+  <title>KreativeStudio – Professional Creative Suite</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+  <!-- =====================================
+       HEADER / HAUPTNAVIGATION
+  ====================================== -->
+
+  <header class="app-header">
+
+    <div class="brand" aria-label="KreativeStudio">
+      <span class="brand-mark" aria-hidden="true">K</span>
+      <span>KreativeStudio</span>
+      <small>CREATIVE SUITE</small>
+    </div>
+
+    <nav class="main-menu" aria-label="Hauptmenü">
+
+      <button type="button" data-menu="file" aria-haspopup="true">
+        Datei
+      </button>
+
+      <button type="button" data-menu="edit" aria-haspopup="true">
+        Bearbeiten
+      </button>
+
+      <button type="button" data-menu="object" aria-haspopup="true">
+        Objekt
+      </button>
+
+      <button type="button" data-menu="view" aria-haspopup="true">
+        Ansicht
+      </button>
+
+      <div
+        id="menu-popover"
+        class="menu-popover hidden"
+        role="menu"
+        aria-label="Menüoptionen"
+      ></div>
+
+    </nav>
+
+    <div class="header-actions">
+
+      <span
+        id="save-status"
+        class="save-status"
+        role="status"
+        aria-live="polite"
+      >
+        Nicht gespeichert
+      </span>
+
+      <button
+        type="button"
+        id="undo-btn"
+        class="icon-btn"
+        title="Rückgängig (Strg oder Cmd + Z)"
+        aria-label="Rückgängig"
+      >
+        ↶
+      </button>
+
+      <button
+        type="button"
+        id="redo-btn"
+        class="icon-btn"
+        title="Wiederholen (Strg oder Cmd + Shift + Z)"
+        aria-label="Wiederholen"
+      >
+        ↷
+      </button>
+
+      <button type="button" id="save-btn" class="primary-btn">
+        Speichern
+      </button>
+
+      <button type="button" id="export-top" class="outline-btn">
+        Exportieren ↓
+      </button>
+
+    </div>
+
+  </header>
 
 
+  <!-- =====================================
+       DOKUMENT-KONTEXTLEISTE
+  ====================================== -->
+
+  <section class="context-bar" aria-label="Dokumentwerkzeuge">
+
+    <div class="doc-name">
+      <label for="project-name" class="visually-hidden">
+        Projektname
+      </label>
+
+      <input
+        id="project-name"
+        type="text"
+        value="Unbenanntes Design"
+        autocomplete="off"
+      >
+    </div>
+
+    <div class="context-actions">
+
+      <button type="button" id="add-page">
+        ＋ Seite
+      </button>
+
+      <label class="button-like" for="image-upload">
+        Bild einfügen
+      </label>
+
+      <input
+        id="image-upload"
+        type="file"
+        accept="image/png,image/jpeg,image/webp,image/gif"
+        hidden
+      >
+
+      <button
+        type="button"
+        id="grid-toggle"
+        class="toggle-btn active"
+        aria-pressed="true"
+      >
+        Raster
+      </button>
+
+      <button
+        type="button"
+        id="guides-toggle"
+        class="toggle-btn"
+        aria-pressed="false"
+      >
+        Hilfslinien
+      </button>
+
+      <label class="zoom-label" for="zoom-select">
+        Zoom
+
+        <select id="zoom-select">
+          <option value="25">25</option>
+          <option value="50">50</option>
+          <option value="75">75</option>
+          <option value="100" selected>100</option>
+          <option value="125">125</option>
+          <option value="150">150</option>
+          <option value="200">200</option>
+        </select>
+        %
+      </label>
+
+      <button type="button" id="fit-btn">
+        Einpassen
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <!-- =====================================
+       HAUPTBEREICH
+  ====================================== -->
+
+  <main class="workspace">
+
+
+    <!-- ===================================
+         LINKE SEITENLEISTE / WERKZEUGE
+    ==================================== -->
+
+    <aside class="left-panel" aria-label="Werkzeugleiste">
+
+      <div class="panel-heading">
+        <span>Werkzeuge</span>
+        <span class="muted" aria-hidden="true">V</span>
+      </div>
+
+      <div class="tool-grid" id="tool-grid">
+
+        <button type="button" class="tool active"
+          data-tool="select" title="Auswahl (V)">
+          <b aria-hidden="true">↖</b>
+          <span>Auswahl</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="hand" title="Ansicht verschieben (H)">
+          <b aria-hidden="true">✋</b>
+          <span>Hand</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="text" title="Text (T)">
+          <b aria-hidden="true">T</b>
+          <span>Text</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="rect" title="Rechteck (R)">
+          <b aria-hidden="true">□</b>
+          <span>Rechteck</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="ellipse" title="Ellipse (O)">
+          <b aria-hidden="true">◯</b>
+          <span>Ellipse</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="line" title="Linie (L)">
+          <b aria-hidden="true">／</b>
+          <span>Linie</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="pen" title="Freihand (P)">
+          <b aria-hidden="true">✎</b>
+          <span>Pinsel</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="bezier" title="Pfad (B)">
+          <b aria-hidden="true">⌁</b>
+          <span>Pfad</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="eyedropper" title="Pipette (I)">
+          <b aria-hidden="true">◉</b>
+          <span>Pipette</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="eraser" title="Objekt löschen (E)">
+          <b aria-hidden="true">⌫</b>
+          <span>Radierer</span>
+        </button>
+
+        <button type="button" class="tool"
+          data-tool="comment" title="Kommentar-Pin (C)">
+          <b aria-hidden="true">▣</b>
+          <span>Kommentar</span>
+        </button>
+
+      </div>
+
+
+      <!-- FARBVERWALTUNG -->
+
+      <section class="panel-section">
+
+        <div class="panel-heading">
+          Farben
+        </div>
+
+        <div class="color-row">
+
+          <label>
+            Füllung
+            <input id="fill-color" type="color" value="#0d9488">
+          </label>
+
+          <label>
+            Kontur
+            <input id="stroke-color" type="color" value="#0f172a">
+          </label>
+
+        </div>
+
+        <div class="color-row">
+
+          <label>
+            Hintergrund
+            <input id="page-color" type="color" value="#ffffff">
+          </label>
+
+          <button type="button" id="swap-colors" class="small-btn">
+            ⇄ Tauschen
+          </button>
+
+        </div>
+
+        <label class="range-label">
+          Konturstärke
+          <output id="stroke-width-out" for="stroke-width">2</output>
+
+          <input
+            id="stroke-width"
+            type="range"
+            min="0"
+            max="30"
+            value="2"
+          >
+        </label>
+
+        <label class="range-label">
+          Deckkraft
+          <output id="opacity-out" for="opacity">100%</output>
+
+          <input
+            id="opacity"
+            type="range"
+            min="5"
+            max="100"
+            value="100"
+          >
+        </label>
+
+      </section>
+
+
+      <!-- EINFÜGEWERKZEUGE -->
+
+      <section class="panel-section">
+
+        <div class="panel-heading">
+          Einfügen
+        </div>
+
+        <button type="button" class="wide-btn" id="insert-text">
+          ＋ Textfeld
+        </button>
+
+        <button type="button" class="wide-btn" id="insert-rect">
+          ＋ Rechteck
+        </button>
+
+        <button type="button" class="wide-btn" id="insert-ellipse">
+          ＋ Kreis / Ellipse
+        </button>
+
+        <button type="button" class="wide-btn" id="insert-image">
+          ＋ Bild
+        </button>
+
+      </section>
+
+
+      <footer class="left-footer">
+        Lokaler Arbeitsbereich
+        <br>
+        <span>Deine Dateien bleiben auf diesem Gerät.</span>
+      </footer>
+
+    </aside>
+
+
+    <!-- ===================================
+         MITTLERE ARBEITSFLÄCHE
+    ==================================== -->
+
+    <section
+      class="canvas-area"
+      id="canvas-area"
+      aria-label="Design-Arbeitsbereich"
+    >
+
+      <div class="canvas-topline">
+
+        <span id="page-label">
+          Seite 1 · A4
+        </span>
+
+        <span>
+          Arbeitsfläche
+        </span>
+
+      </div>
+
+
+      <div
+        class="canvas-scroll"
+        id="canvas-scroll"
+        tabindex="0"
+        aria-label="Scrollbarer Arbeitsbereich"
+      >
+
+        <div class="page-wrap" id="page-wrap">
+
+          <canvas
+            id="design-canvas"
+            width="794"
+            height="1123"
+            aria-label="Design-Arbeitsfläche zum Erstellen und Bearbeiten von Grafiken"
+          >
+            Dein Browser unterstützt das HTML-Canvas-Element nicht.
+          </canvas>
+
+          <div
+            id="text-editor"
+            class="text-editor hidden"
+            contenteditable="true"
+            spellcheck="true"
+            role="textbox"
+            aria-label="Text direkt auf der Arbeitsfläche bearbeiten"
+            aria-multiline="true"
+            tabindex="0"
+          ></div>
+
+        </div>
+
+      </div>
+
+
+      <footer class="canvas-status">
+
+        <span
+          id="selection-status"
+          role="status"
+          aria-live="polite"
+        >
+          Kein Objekt ausgewählt
+        </span>
+
+        <span
+          id="pointer-status"
+          aria-live="off"
+        >
+          X: – · Y: –
+        </span>
+
+      </footer>
+
+    </section>
+
+
+    <!-- ===================================
+         RECHTE SEITENLEISTE
+    ==================================== -->
+
+    <aside class="right-panel" aria-label="Eigenschaften und Dokumentverwaltung">
+
+
+      <!-- RECHTE TABS -->
+
+      <nav class="right-tabs" aria-label="Eigenschaftenbereiche">
+
+        <button
+          type="button"
+          class="right-tab active"
+          data-tab="properties"
+          aria-controls="properties-tab"
+          aria-selected="true"
+          role="tab"
+        >
+          Eigenschaften
+        </button>
+
+        <button
+          type="button"
+          class="right-tab"
+          data-tab="layers"
+          aria-controls="layers-tab"
+          aria-selected="false"
+          role="tab"
+          tabindex="-1"
+        >
+          Ebenen
+        </button>
+
+        <button
+          type="button"
+          class="right-tab"
+          data-tab="document"
+          aria-controls="document-tab"
+          aria-selected="false"
+          role="tab"
+          tabindex="-1"
+        >
+          Dokument
+        </button>
+
+      </nav>
+
+
+      <!-- =================================
+           EIGENSCHAFTEN
+      ================================== -->
+
+      <section
+        id="properties-tab"
+        class="right-content"
+        role="tabpanel"
+        aria-label="Objekteigenschaften"
+      >
+
+        <div class="panel-heading">
+          Auswahl
+        </div>
+
+        <div id="no-selection" class="empty-state">
+          Wähle ein Objekt auf der Arbeitsfläche aus,
+          um seine Eigenschaften zu bearbeiten.
+        </div>
+
+
+        <div id="object-properties" class="hidden">
+
+          <label class="field-label">
+            Objektname
+            <input id="prop-name" type="text">
+          </label>
+
+
+          <div class="field-grid">
+
+            <label class="field-label">
+              X (px)
+              <input id="prop-x" type="number" step="1">
+            </label>
+
+            <label class="field-label">
+              Y (px)
+              <input id="prop-y" type="number" step="1">
+            </label>
+
+            <label class="field-label">
+              Breite
+              <input id="prop-w" type="number" min="1">
+            </label>
+
+            <label class="field-label">
+              Höhe
+              <input id="prop-h" type="number" min="1">
+            </label>
+
+          </div>
+
+
+          <label class="field-label">
+            Drehung
+            <span id="rotation-out">0°</span>
+
+            <input
+              id="prop-rotation"
+              type="range"
+              min="-180"
+              max="180"
+              value="0"
+            >
+          </label>
+
+
+          <label class="field-label">
+            Füllfarbe
+            <input id="prop-fill" type="color" value="#0d9488">
+          </label>
+
+          <label class="field-label">
+            Konturfarbe
+            <input id="prop-stroke" type="color" value="#0f172a">
+          </label>
+
+          <label class="field-label">
+            Konturstärke
+            <input
+              id="prop-stroke-width"
+              type="number"
+              min="0"
+              max="40"
+              value="2"
+            >
+          </label>
+
+
+          <!-- TEXT-EIGENSCHAFTEN -->
+
+          <div id="text-properties">
+
+            <div class="panel-heading">
+              Text
+            </div>
+
+            <label class="field-label">
+              Inhalt
+              <textarea id="prop-text" rows="4"></textarea>
+            </label>
+
+
+            <div class="field-grid">
+
+              <label class="field-label">
+                Schriftgröße
+                <input
+                  id="prop-font-size"
+                  type="number"
+                  min="6"
+                  max="240"
+                >
+              </label>
+
+              <label class="field-label">
+                Schriftart
+
+                <select id="prop-font">
+                  <option>Arial</option>
+                  <option>Inter</option>
+                  <option>Georgia</option>
+                  <option>Times New Roman</option>
+                  <option>Verdana</option>
+                  <option>Trebuchet MS</option>
+                </select>
+
+              </label>
+
+            </div>
+
+
+            <div class="format-buttons">
+
+              <button type="button" id="text-bold"
+                aria-label="Fettschrift">
+                <b>B</b>
+              </button>
+
+              <button type="button" id="text-italic"
+                aria-label="Kursivschrift">
+                <i>I</i>
+              </button>
+
+              <button type="button" id="text-align">
+                Zentrieren
+              </button>
+
+            </div>
+
+          </div>
+
+
+          <button
+            type="button"
+            id="delete-object"
+            class="danger-btn"
+          >
+            Objekt löschen
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================
+           EBENENVERWALTUNG
+      ================================== -->
+
+      <section
+        id="layers-tab"
+        class="right-content hidden"
+        role="tabpanel"
+        aria-label="Ebenenverwaltung"
+        hidden
+      >
+
+        <div class="panel-heading">
+
+          Ebenen
+
+          <button
+            type="button"
+            id="layer-add"
+            class="small-btn"
+            aria-label="Ebene hinzufügen"
+          >
+            ＋
+          </button>
+
+        </div>
+
+        <div
+          id="layers-list"
+          class="layers-list"
+          aria-label="Liste der Ebenen"
+        ></div>
+
+
+        <div class="layer-actions">
+
+          <button type="button" id="layer-up">
+            Nach vorn
+          </button>
+
+          <button type="button" id="layer-down">
+            Nach hinten
+          </button>
+
+          <button type="button" id="layer-duplicate">
+            Duplizieren
+          </button>
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================
+           DOKUMENTEINSTELLUNGEN
+      ================================== -->
+
+      <section
+        id="document-tab"
+        class="right-content hidden"
+        role="tabpanel"
+        aria-label="Dokumenteinstellungen"
+        hidden
+      >
+
+        <div class="panel-heading">
+          Dokumenteinstellungen
+        </div>
+
+
+        <label class="field-label">
+          Format
+
+          <select id="paper-format">
+
+            <option value="A0">DIN A0</option>
+            <option value="A1">DIN A1</option>
+            <option value="A2">DIN A2</option>
+            <option value="A3">DIN A3</option>
+            <option value="A4" selected>DIN A4</option>
+            <option value="A5">DIN A5</option>
+            <option value="A6">DIN A6</option>
+            <option value="A7">DIN A7</option>
+            <option value="custom">Benutzerdefiniert</option>
+
+          </select>
+
+        </label>
+
+
+        <div class="field-grid">
+
+          <label class="field-label">
+            Breite (mm)
+            <input id="paper-width" type="number" value="210">
+          </label>
+
+          <label class="field-label">
+            Höhe (mm)
+            <input id="paper-height" type="number" value="297">
+          </label>
+
+        </div>
+
+
+        <label class="field-label">
+          Ausrichtung
+
+          <select id="orientation">
+
+            <option value="portrait">
+              Hochformat
+            </option>
+
+            <option value="landscape">
+              Querformat
+            </option>
+
+          </select>
+
+        </label>
+
+
+        <label class="field-label">
+          Beschnittzugabe (mm)
+
+          <input
+            id="bleed"
+            type="number"
+            min="0"
+            max="20"
+            value="3"
+          >
+
+        </label>
+
+
+        <label class="field-label">
+          Rasterabstand (px)
+
+          <input
+            id="grid-size"
+            type="number"
+            min="2"
+            max="100"
+            value="20"
+          >
+
+        </label>
+
+
+        <button
+          type="button"
+          id="apply-paper"
+          class="primary-btn full"
+        >
+          Format übernehmen
+        </button>
+
+
+        <p class="help-text">
+          DIN-Maße werden in Millimetern gespeichert.
+          Die Anzeige wird proportional skaliert.
+          Druck und PDF-Export verwenden die eingestellte Seitengröße.
+        </p>
+
+      </section>
+
+    </aside>
+
+  </main>
+
+
+  <!-- =====================================
+       SYSTEMMELDUNGEN
+  ====================================== -->
+
+  <div
+    id="toast"
+    class="toast hidden"
+    role="status"
+    aria-live="polite"
+    aria-atomic="true"
+  ></div>
+
+
+  <!-- =====================================
+       DATEI-IMPORT
+  ====================================== -->
+
+  <input
+    id="project-upload"
+    type="file"
+    accept=".json,.agstudio,.kreativestudio"
+    hidden
+  >
+
+  <input
+    id="generic-image-upload"
+    type="file"
+    accept="image/png,image/jpeg,image/webp,image/gif"
+    hidden
+  >
+
+
+  <!-- =====================================
+       JAVASCRIPT
+  ====================================== -->
+
+  <script src="js/app.js"></script>
+
+</body>
+</html>
+```

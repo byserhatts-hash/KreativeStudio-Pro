@@ -4,25 +4,9 @@
   "private": true,
   "description": "Lokale browserbasierte Kreativ- und Dokumentanwendung",
   "scripts": {
-    "check:syntax": "node --check js/app.js",
-    "check:static": "node tests/static-check.js",
+    "start": "python3 -m http.server 8000",
+    "check:syntax": "node --check app.js",
+    "check:static": "node static-check.js",
     "test": "npm run check:syntax && npm run check:static"
-  }
-}
-
-{
-  "name": "kreativstudio",
-  "version": "1.0.0",
-  "private": true,
-  "description": "Kreativstudio – Professionelle Grafikdesign- und Bildbearbeitungssoftware",
-  "type": "module",
-  "scripts": {
-    "start": "vite",
-    "dev": "vite",
-    "build": "vite build",
-    "preview": "vite preview"
-  },
-  "devDependencies": {
-    "vite": "^7.0.0"
   }
 }

@@ -4,3 +4,13 @@
 
 .layer-row button{flex:none;padding:2px 4px;border-radius:4px}.layer-row button:hover{background:#e2e8f0}.tool:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
 .doc-name input
+.doc-name input {
+  border: 0;
+  background: transparent;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  width: 220px;
+  outline: none;
+  color: var(--ink);
+}
